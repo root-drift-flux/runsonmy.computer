@@ -14,6 +14,7 @@
   --accent:#0f6b3f;
   --term:#101410;
   --term-text:#c9d1c9;
+  --mono:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:17px}
@@ -22,168 +23,128 @@ body{
   background:var(--paper);color:var(--ink);
   line-height:1.6;
 }
-.wrap{max-width:680px;margin:0 auto;padding:0 1.25rem}
+.wrap{max-width:680px;margin-inline:auto;padding-inline:1.25rem}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* terminal header: the one loud thing */
-header{
+/* terminal blocks: header and contact */
+.term{
   background:var(--term);color:var(--term-text);
-  font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;
-  font-size:.95rem;
-  padding:2.5rem 0 2.25rem;
-  margin-bottom:1.5rem;
+  font-family:var(--mono);font-size:.95rem;
 }
+.term a{color:#8fd6ac;text-decoration:none}
+.term a:hover,.term a:focus{text-decoration:underline}
+header{padding:2.5rem 0 2.25rem}
 header .prompt{color:#6fbf8e}
-header .cmd{color:#e8ede8}
-header .out{margin-top:1rem;white-space:pre-line}
-header .out b{color:#fff;font-weight:600}
+header p{margin-top:1rem}
+header b{color:#fff;font-weight:600}
+.contact{padding:1.4rem 1.5rem}
 
-main{padding:1.5rem 0 1rem}
+main{padding-top:2.5rem}
+.lede{font-size:1.1rem}
 h2{
   font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--dim);font-weight:600;
-  margin:2.5rem 0 1rem;
-  display:flex;align-items:center;gap:.75rem;
+  margin:3rem 0 1rem;
 }
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
-p{margin-bottom:1rem}
-p.lede{font-size:1.1rem}
 
 /* services */
-.svc{border-top:1px solid var(--line);padding:1.15rem 0}
-.svc:last-of-type{border-bottom:1px solid var(--line)}
-.svc .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
-.svc h3{font-size:1rem;font-weight:650}
-.svc .price{
-  font-family:ui-monospace,Menlo,Consolas,monospace;
-  color:var(--accent);font-weight:600;white-space:nowrap;
-}
-.svc p{color:var(--dim);font-size:.95rem;margin:.35rem 0 0}
+.svc{border-top:1px solid var(--line);padding:.85rem 0}
+.svc h3{display:flex;justify-content:space-between;gap:1rem;font-size:1rem;font-weight:650}
+.svc span{font-family:var(--mono);color:var(--accent);font-weight:600;white-space:nowrap}
+.svc p,.note{color:var(--dim);font-size:.95rem}
+.note{border-top:1px solid var(--line);padding-top:.85rem}
 
-/* how it works */
-ol{list-style:none;counter-reset:step}
-ol li{counter-increment:step;padding:.4rem 0 .4rem 2.4rem;position:relative}
-ol li::before{
-  content:counter(step,decimal-leading-zero);
-  position:absolute;left:0;top:.55rem;
-  font-family:ui-monospace,Menlo,Consolas,monospace;
-  font-size:.8rem;color:var(--accent);
-}
+ol{padding-left:1.4rem}
+ol li{padding:.2rem 0 .2rem .4rem}
+ol li::marker{font-family:var(--mono);font-size:.85rem;color:var(--accent)}
 
-/* contact */
-.contact{
-  background:var(--term);color:var(--term-text);
-  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;
-  padding:1.4rem 1.5rem;margin:1.25rem 0 0;
-}
-.contact a,header .out a{color:#8fd6ac;text-decoration:none}
-.contact a:hover,.contact a:focus,header .out a:hover,header .out a:focus{text-decoration:underline}
+footer{padding-top:2rem;padding-bottom:3rem;color:var(--dim);font-size:.85rem;text-align:center}
 
-
-footer{padding:0.5rem 0 4rem;color:var(--dim);font-size:.85rem;margin-top:1.5rem}
-
-a{color:var(--accent)}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){
-  header .cursor{animation:blink 1.1s steps(1) infinite}
+  .cursor{animation:blink 1.1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
 }
-@media (max-width:480px){
-  html{font-size:16px}
-  .svc .row{flex-direction:column;gap:.15rem}
-}
+@media (max-width:480px){html{font-size:16px}}
 </style>
 </head>
 <body>
 
-<header>
+<header class="term">
   <div class="wrap">
-    <div><span class="prompt">wyatt@runsonmy.computer:~$</span> <span class="cmd">whoami</span><span class="cursor">▌</span></div>
-    <div class="out">Computer and website help in <b>Huntsville, AL</b>
-Home computers fixed. Small business websites built and looked after.
-Call or text <a href="tel:+12055588321">205-558-8321</a></div>
+    <div><span class="prompt">wyatt@runsonmy.computer:~$</span> whoami<span class="cursor">▌</span></div>
+    <p>Computer and website help in <b>Huntsville, AL</b><br>
+    Call or text <a href="tel:+12055588321">205-558-8321</a></p>
   </div>
 </header>
 
 <main class="wrap">
 
-  <p class="lede">I fix home computers and build and look after websites for small businesses around Huntsville and Madison County. Flat prices, so you know the cost before the work starts.</p>
-
-  <p><a href="#home-computer-help">Home computer help</a> · <a href="#small-business">Small business</a></p>
+  <p class="lede">I fix <a href="#home-computer-help">home computers</a> and build and look after <a href="#small-business">small business websites</a> around Huntsville and Madison County. Flat prices, so you know the cost before the work starts.</p>
 
   <h2 id="home-computer-help">Home computer help</h2>
 
   <div class="svc">
-    <div class="row"><h3>Tune-up</h3><span class="price">$75 flat</span></div>
-    <p>Slow startup, junk programs, updates and a check of the drive's health.</p>
+    <h3>Tune-up <span>$75</span></h3>
+    <p>Slow startup, junk programs, updates and a drive health check.</p>
   </div>
-
   <div class="svc">
-    <div class="row"><h3>Virus &amp; scam cleanup</h3><span class="price">$95 flat</span></div>
-    <p>Remove malware, pop-ups and remote access left by scammers, then help you secure your accounts.</p>
+    <h3>Virus &amp; scam cleanup <span>$95</span></h3>
+    <p>Malware, pop-ups and scammer access removed, plus help securing your accounts.</p>
   </div>
-
   <div class="svc">
-    <div class="row"><h3>Wi-Fi fix</h3><span class="price">$85 flat</span></div>
-    <p>Dead spots, dropped connections, or setting up a new router.</p>
+    <h3>Wi-Fi fix <span>$85</span></h3>
+    <p>Dead spots, dropped connections or a new router.</p>
   </div>
-
   <div class="svc">
-    <div class="row"><h3>New computer setup</h3><span class="price">$85 flat</span></div>
+    <h3>New computer setup <span>$85</span></h3>
     <p>Updates, accounts, printer and the programs you use.</p>
   </div>
-
   <div class="svc">
-    <div class="row"><h3>File transfer</h3><span class="price">$75 flat, or $50 with a new setup</span></div>
-    <p>Photos, documents and bookmarks moved from a working computer.</p>
+    <h3>File transfer <span>$75</span></h3>
+    <p>Files and bookmarks moved from a working computer. $50 with a new setup.</p>
   </div>
 
-  <p style="margin-top:1rem;color:var(--dim);font-size:.95rem">Home visits in Madison County included. Parts are extra and quoted first.</p>
+  <p class="note">Home visits in Madison County included. Parts are extra and quoted first.</p>
 
-  <h2 id="small-business" style="margin-top:4rem">Small business</h2>
+  <h2 id="small-business">Small business</h2>
 
   <div class="svc">
-    <div class="row"><h3>One-page website</h3><span class="price">$300 flat</span></div>
-    <p>Your services, hours, area and a request form. Works on phones. You own the domain and accounts.</p>
+    <h3>One-page website <span>$300</span></h3>
+    <p>Services, hours, area and a request form. Works on phones. You own the domain and accounts.</p>
   </div>
-
   <div class="svc">
-    <div class="row"><h3>Contact form</h3><span class="price">$100 flat</span></div>
-    <p>Added to the site you already have and tested, so requests reach you.</p>
+    <h3>Contact form <span>$100</span></h3>
+    <p>Added to your existing site and tested.</p>
   </div>
-
   <div class="svc">
-    <div class="row"><h3>Online booking</h3><span class="price">$200 flat</span></div>
+    <h3>Online booking <span>$200</span></h3>
     <p>Customers request a time and you confirm it.</p>
   </div>
-
   <div class="svc">
-    <div class="row"><h3>Website care</h3><span class="price">$50/month</span></div>
-    <p>Uptime monitoring, form tests, updates, backups and up to 30 minutes of small edits.</p>
+    <h3>Website care <span>$50/month</span></h3>
+    <p>Monitoring, form tests, updates, backups and up to 30 minutes of small edits. Problems handled within one business day.</p>
+  </div>
+  <div class="svc">
+    <h3>Automation <span>from $250</span></h3>
+    <p>Repetitive office work that runs itself.</p>
+  </div>
+  <div class="svc">
+    <h3>Backup setup <span>from $400</span></h3>
+    <p>Automatic office backups, on-site and off, with a tested restore.</p>
   </div>
 
-  <div class="svc">
-    <div class="row"><h3>Automation</h3><span class="price">from $250</span></div>
-    <p>Repetitive office work turned into something that runs itself.</p>
-  </div>
-
-  <div class="svc">
-    <div class="row"><h3>Backup setup</h3><span class="price">from $400</span></div>
-    <p>Office files backed up automatically, on-site and off, with a tested restore.</p>
-  </div>
-
-  <p style="margin-top:1rem;color:var(--dim);font-size:.95rem">Domain, hosting and subscriptions are billed to you directly. Website care customers get problems handled within one business day.</p>
-
-  <p style="margin-top:1rem;color:var(--dim);font-size:.95rem">Also: Linux, self-hosting and custom PC builds. Ask.</p>
+  <p class="note">Domain, hosting and subscriptions are billed to you directly. I also do Linux, self-hosting and custom PC builds. Ask.</p>
 
   <h2>How it works</h2>
   <ol>
-    <li>Tell me the problem in plain terms with no technical vocabulary needed.</li>
-    <li>You get a flat quote and a timeline in writing. No hourly meter running.</li>
-    <li>I do the work, walk you through the result, and leave you documentation.</li>
+    <li>Tell me the problem in plain terms.</li>
+    <li>Get a flat quote and a timeline in writing.</li>
+    <li>I do the work, walk you through it and leave you documentation.</li>
   </ol>
 
   <h2>Contact</h2>
-  <div class="contact">
+  <div class="term contact">
     mail: <a href="mailto:work@runsonmy.computer">work@runsonmy.computer</a><br>
     phone: <a href="tel:+12055588321">205-558-8321</a><br>
     area: Huntsville / Madison County, on-site or remote
@@ -191,11 +152,7 @@ Call or text <a href="tel:+12055588321">205-558-8321</a></div>
 
 </main>
 
-<center>
-<footer class="wrap">
-  runsonmy.computer: independent, local, and yes, this site is hand-written HTML with no JavaScript. That's the product philosophy too.
-</footer>
-<center/>
+<footer class="wrap">Independent, local and hand-written HTML with no JavaScript.</footer>
 
 </body>
 </html>
